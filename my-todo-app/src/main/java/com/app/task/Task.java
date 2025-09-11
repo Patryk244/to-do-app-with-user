@@ -1,13 +1,12 @@
 package com.app.task;
 
-
 import com.app.user.User;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+@NamedQuery(
+        name = "Task.findUserIdInTask",
+        query = "FROM Task WHERE user.id = :TAKE_ID_USER")
 @Entity
 @Table(name = "TASKS")
 public class Task {
@@ -62,11 +61,11 @@ public class Task {
         return status;
     }
 
-    private void setStatus(ProgressTask status) {
+    public void setStatus(ProgressTask status) {
         this.status = status;
     }
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "USER_ID")
     public User getUser() {
         return user;
@@ -74,5 +73,10 @@ public class Task {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    @Override
+    public String toString() {
+        return "title=" + title + ", description=" + description + ", status=" + status + ", user=" + user.getId();
     }
 }

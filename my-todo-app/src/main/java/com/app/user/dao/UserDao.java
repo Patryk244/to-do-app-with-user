@@ -10,5 +10,5 @@ import java.util.Optional;
 @Transactional
 @Repository
 public interface UserDao extends CrudRepository<User, Integer> {
-    Optional<User> findById(int id);
+
 }
